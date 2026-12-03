@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.backup"
+    namespace = "com.peplog.app.core.backup"
     compileSdk = 35
 
     defaultConfig {
@@ -80,4 +80,7 @@ dependencies {
     // Base core dependencies
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation("androidx.test:runner:1.6.2")
 }

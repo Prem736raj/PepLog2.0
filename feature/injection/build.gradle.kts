@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.injection"
+    namespace = "com.peplog.app.feature.injection"
     compileSdk = 35
 
     defaultConfig {

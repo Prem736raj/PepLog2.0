@@ -5,7 +5,7 @@ package androidx.compose.material.icons.automirrored.filled
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.List
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.appvexis.peptidetracker.core.ui.components.PepLogIcons
+import com.peplog.app.core.ui.components.PepLogIcons
 
 /** Compact replacements for extended auto-mirrored icons. */
 val Icons.AutoMirrored.Filled.CompareArrows: ImageVector get() = PepLogIcons.Swap

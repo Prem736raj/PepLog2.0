@@ -39,11 +39,11 @@
 
 # Kotlin Serialization
 -keepattributes RuntimeVisibleAnnotations
--keep,includedescriptorclasses class com.appvexis.peptidetracker.**$$serializer { *; }
--keepclassmembers class com.appvexis.peptidetracker.** {
+-keep,includedescriptorclasses class com.peplog.app.**$$serializer { *; }
+-keepclassmembers class com.peplog.app.** {
     *** Companion;
 }
--keepclasseswithmembers class com.appvexis.peptidetracker.** {
+-keepclasseswithmembers class com.peplog.app.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 -keep class kotlinx.serialization.** { *; }
@@ -79,27 +79,11 @@
 -keepnames @dagger.hilt.android.lifecycle.HiltViewModel class * extends androidx.lifecycle.ViewModel
 
 # ============================================================
-# Health Connect
-# ============================================================
-
--keep class androidx.health.connect.** { *; }
--dontwarn androidx.health.connect.**
--keep class androidx.health.platform.** { *; }
--dontwarn androidx.health.platform.**
-
-# ============================================================
 # Coil (Image Loading)
 # ============================================================
 
 -dontwarn coil.**
 -keep class coil.** { *; }
-
-# ============================================================
-# Vico Charts
-# ============================================================
-
--keep class com.patrykandpatrick.vico.** { *; }
--dontwarn com.patrykandpatrick.vico.**
 
 # ============================================================
 # Timber
@@ -132,13 +116,11 @@
 # ============================================================
 
 # Keep all Room entities (they use reflection for column mapping)
--keep class com.appvexis.peptidetracker.core.database.entity.** { *; }
+-keep class com.peplog.app.core.database.entity.** { *; }
 
 # Keep backup models (serialized to JSON)
--keep class com.appvexis.peptidetracker.core.backup.model.** { *; }
+-keep class com.peplog.app.core.backup.model.** { *; }
 
-# Keep security classes (accessed via Hilt injection)
--keep class com.appvexis.peptidetracker.core.common.security.** { *; }
 
 # ============================================================
 # Miscellaneous

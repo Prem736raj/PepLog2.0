@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.log"
+    namespace = "com.peplog.app.feature.log"
     compileSdk = 35
 
     defaultConfig {
@@ -58,6 +58,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
     
     // Timber for logging
     implementation(libs.timber)
@@ -66,4 +67,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.work.runtime.ktx)
+    testImplementation(libs.junit)
 }

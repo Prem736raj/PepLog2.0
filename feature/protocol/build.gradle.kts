@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.protocol"
+    namespace = "com.peplog.app.feature.protocol"
     compileSdk = 35
 
     defaultConfig {

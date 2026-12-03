@@ -2,12 +2,10 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.kotlin.ksp)
-    alias(libs.plugins.hilt)
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.model"
+    namespace = "com.peplog.app.core.model"
     compileSdk = 35
 
     defaultConfig {
@@ -45,14 +43,6 @@ dependencies {
     // Kotlin Serialization
     implementation(libs.kotlinx.serialization.json)
     
-    // Hilt DI
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
-    
-    // Timber for logging
-    implementation(libs.timber)
-
-    // Base core dependencies
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Repository interfaces expose Flow directly.
+    implementation(libs.kotlinx.coroutines.core)
 }

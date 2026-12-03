@@ -1,20 +1,18 @@
 # PepLog
 
-PepLog is a local-first Android tracker for recording peptide or other injection protocols, scheduled doses, inventory, injection sites, subjective wellness, and personal health metrics.
+PepLog is an offline Android logbook for personal injection records, reminders, vial inventory, injection sites and personal health metrics.
 
-It is a record-keeping and calculation aid, not medical advice. It does not diagnose, prescribe, prove treatment effectiveness, or replace a clinician, pharmacy, or the product instructions supplied by a licensed provider.
+PepLog is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment. Follow your clinician's and product's instructions.
 
 ## What the app includes
 
-- Protocols with catalog or user-created compound selection, dose units, administration route, schedule times, titration steps, custom weekly days, and on/off cycles.
-- A 365-day schedule preview with daily dose logging and inventory deduction.
+- Plans with user-entered names, amounts, units, route, schedule times, changes over time, selected weekdays and on/off cycles.
+- A rolling schedule with automatic renewal, dose logging and inventory deduction when a compatible recorded concentration is available.
 - Idempotent dose completion so repeated taps do not consume the same inventory twice.
 - Vial inventory, expiration reminders, lot notes, remaining-volume adjustments, and reconstitution records.
-- Injection-site rotation history with pain, healing, and site-status tracking.
-- A reconstitution calculator for concentration, draw volume, and syringe units.
+- Injection-site history with user-recorded pain and recovery notes. Time-since-use colors are history, not a healing assessment.
 - A local progress area for biomarkers, wellness entries, body metrics, and private progress-photo copies.
-- A reference encyclopedia, an elimination-only relative-amount PK visualization with honest forecast labeling, and adherence/trend reports.
-- Optional Health Connect import when the user grants permissions.
+- Adherence and personal trend reports computed on the device.
 - Local CSV/JSON export, a clinician summary PDF, and a photo-inclusive restore-ready ZIP through Android's system share sheet. PepLog does not upload exports by itself.
 - Optional local dose reminders and background inventory checks when notification permission is granted.
 
@@ -22,15 +20,17 @@ It is a record-keeping and calculation aid, not medical advice. It does not diag
 
 - PepLog has no PepLog-operated account or application server.
 - App data is kept in private Android storage and excluded from Android backup extraction by default.
-- The app requests notification and Health Connect permissions only for the corresponding features. This build makes no PepLog network requests and has no cloud-sync integration.
+- The app requests notification permission for reminders. It does not connect to Health Connect. This build makes no PepLog network requests and has no cloud-sync integration.
 - Exports use Android `FileProvider` URIs rather than exposing filesystem paths.
 - Optional App lock uses Android's existing device credential; PepLog never stores a PIN, password, or biometric template. It is an access gate, not a custom database-encryption layer. Treat shared exports as sensitive.
 - Every feature is free to use: there are no subscriptions, in-app purchases, ads, or account requirement.
-- Read the in-app policy in `app/src/main/assets/privacy_policy.html` and replace its contact/hosted-policy placeholders before release.
+- Privacy policy: https://prem736raj.github.io/PepLog2.0/ ; support: developeraisteps@gmail.com. The same policy is available offline in the app.
 
 ## Product positioning
 
-PepLog should be presented as a private personal record and inventory workflow: capture what was logged, when it happened, what is on hand, and what the user wants to review. The PK visualizer is an educational, relative estimate with explicit limitations—not a treatment prediction or dosing recommendation.
+PepLog records what the user entered; it does not choose a dose, treatment or substance. Reminders use Android WorkManager and may arrive late under battery restrictions. They are not safety-critical alarms.
+
+Nine feature modules are active: onboarding, dashboard, protocol, log, inventory, injection, progress, reports and settings. Disconnected calculator, encyclopedia, PK and Health Connect modules were removed. Legacy database tables and backup fields remain so old records can still be restored; the database schema remains version 8.
 
 ## Build locally
 
@@ -41,5 +41,5 @@ PepLog should be presented as a private personal record and inventory workflow: 
 
 The app module targets API 36, with a minimum API level of 28. Signed release packaging intentionally fails unless an ignored `keystore.properties` file points to the real release keystore; `packageRelease` is useful for producing an unsigned local inspection APK. Never commit that file or any signing credential.
 
-Before a Play release, configure the release keystore and package name, publish the privacy policy at a stable public URL with a verified support contact, prepare Health Connect declarations, store assets, Data Safety answers, content rating, and complete real-device permission/export/reminder/app-lock journeys.
+The application ID is `com.peplog.app`. Before a Play release, complete Organization account verification, health and Data Safety declarations, listing assets and content rating, then verify the signed internal-test build on real devices. See `docs/PLAY_RELEASE_CHECKLIST.md`, `docs/BETA_TEST_SCRIPT.md` and `docs/PLAY_STORE_READINESS.md`.
 

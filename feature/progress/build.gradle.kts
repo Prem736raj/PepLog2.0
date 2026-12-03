@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.progress"
+    namespace = "com.peplog.app.feature.progress"
     compileSdk = 35
 
     defaultConfig {

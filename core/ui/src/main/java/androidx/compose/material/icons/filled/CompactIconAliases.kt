@@ -4,7 +4,7 @@ package androidx.compose.material.icons.filled
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.appvexis.peptidetracker.core.ui.components.PepLogIcons
+import com.peplog.app.core.ui.components.PepLogIcons
 
 /**
  * A curated compatibility layer for the feature modules. The app intentionally ships a small

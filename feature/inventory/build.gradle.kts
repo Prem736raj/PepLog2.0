@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.inventory"
+    namespace = "com.peplog.app.feature.inventory"
     compileSdk = 35
 
     defaultConfig {
@@ -59,6 +59,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
 
     // Navigation
     implementation(libs.androidx.navigation.compose)

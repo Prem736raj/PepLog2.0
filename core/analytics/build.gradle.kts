@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.analytics"
+    namespace = "com.peplog.app.core.analytics"
     compileSdk = 35
 
     defaultConfig {
@@ -48,7 +48,7 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    ksp(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.hilt.work)
 
     // WorkManager

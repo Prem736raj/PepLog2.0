@@ -35,3 +35,4 @@ keystore.properties
 # Misc
 *.hprof
 network_logs.txt
+.scratch/

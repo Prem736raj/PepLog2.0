@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.onboarding"
+    namespace = "com.peplog.app.feature.onboarding"
     compileSdk = 35
 
     defaultConfig {

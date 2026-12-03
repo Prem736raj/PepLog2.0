@@ -1,12 +1,10 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.ksp)
-    alias(libs.plugins.hilt)
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.common"
+    namespace = "com.peplog.app.core.common"
     compileSdk = 35
 
     defaultConfig {
@@ -37,18 +35,3 @@ android {
 
 }
 
-dependencies {
-    // Hilt
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
-    
-    // Timber for logging
-    implementation(libs.timber)
-
-    // Coroutines (for StateFlow in security)
-    implementation(libs.kotlinx.coroutines.core)
-
-    // Base core dependencies
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-}

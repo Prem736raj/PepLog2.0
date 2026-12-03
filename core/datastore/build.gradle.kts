@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.datastore"
+    namespace = "com.peplog.app.core.datastore"
     compileSdk = 35
 
     defaultConfig {

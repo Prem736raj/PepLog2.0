@@ -5,9 +5,9 @@ HSPLandroidx/compose/material3/**;->*(**)**
 HSPLandroidx/navigation/compose/**;->*(**)**
 HSPLandroidx/lifecycle/**;->*(**)**
 HSPLandroidx/hilt/**;->*(**)**
-HSPLcom/appvexis/peptidetracker/MainActivity;->*(**)**
-HSPLcom/appvexis/peptidetracker/PepLogApplication;->*(**)**
-HSPLcom/appvexis/peptidetracker/navigation/**;->*(**)**
-HSPLcom/appvexis/peptidetracker/feature/dashboard/**;->*(**)**
-HSPLcom/appvexis/peptidetracker/core/ui/**;->*(**)**
-HSPLcom/appvexis/peptidetracker/core/database/**;->*(**)**
+HSPLcom/PepLog/peptidetracker/MainActivity;->*(**)**
+HSPLcom/PepLog/peptidetracker/PepLogApplication;->*(**)**
+HSPLcom/PepLog/peptidetracker/navigation/**;->*(**)**
+HSPLcom/PepLog/peptidetracker/feature/dashboard/**;->*(**)**
+HSPLcom/PepLog/peptidetracker/core/ui/**;->*(**)**
+HSPLcom/PepLog/peptidetracker/core/database/**;->*(**)**

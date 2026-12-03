@@ -6,7 +6,8 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.database"
+    namespace = "com.peplog.app.core.database"
+
     compileSdk = 35
 
     defaultConfig {
@@ -39,6 +40,7 @@ android {
     ksp {
         arg("room.schemaLocation", "$projectDir/schemas")
     }
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 
 dependencies {
@@ -65,4 +67,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
 }

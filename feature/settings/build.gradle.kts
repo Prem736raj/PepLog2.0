@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.feature.settings"
+    namespace = "com.peplog.app.feature.settings"
     compileSdk = 35
 
     defaultConfig {
@@ -47,6 +47,7 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:backup"))
     implementation(project(":core:datastore"))
+    implementation(project(":feature:log"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

@@ -2,12 +2,10 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.ksp)
-    alias(libs.plugins.hilt)
 }
 
 android {
-    namespace = "com.appvexis.peptidetracker.core.ui"
+    namespace = "com.peplog.app.core.ui"
     compileSdk = 35
 
     defaultConfig {
@@ -50,13 +48,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons.core)
     
-    // Hilt
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
-    
-    // Timber for logging
-    implementation(libs.timber)
-
     // Base core dependencies
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

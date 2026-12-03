@@ -22,11 +22,12 @@ val releaseSigningConfigured = keystorePropertiesFile.isFile &&
     signingPropertyNames.all { !keystoreProperties.getProperty(it).isNullOrBlank() } &&
     releaseStoreFile.isNotBlank() && rootProject.file(releaseStoreFile).isFile
 android {
-    namespace = "com.appvexis.peptidetracker"
+    namespace = "com.peplog.app"
+
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.appvexis.peptidetracker"
+        applicationId = "com.peplog.app"
         minSdk = 28
         targetSdk = 36
         versionCode = 2
@@ -34,12 +35,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Security BuildConfig fields — set real values in keystore.properties
-        buildConfigField(
-            "String",
-            "RELEASE_CERT_HASH",
-            "\"${keystoreProperties.getProperty("RELEASE_CERT_HASH", "")}\""
-        )
     }
 
     signingConfigs {
@@ -128,7 +123,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.work)
-    ksp(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.work.runtime.ktx)
 
     // Navigation
@@ -150,23 +145,12 @@ dependencies {
     implementation(project(":feature:dashboard"))
     implementation(project(":feature:protocol"))
     implementation(project(":feature:log"))
-    implementation(project(":feature:calculator"))
-    implementation(project(":feature:encyclopedia"))
-    implementation(project(":feature:pkcurves"))
     implementation(project(":feature:injection"))
     implementation(project(":feature:inventory"))
     implementation(project(":feature:progress"))
-    implementation(project(":feature:health"))
     implementation(project(":feature:reports"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:onboarding"))
 
-    // Testing
-    testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
