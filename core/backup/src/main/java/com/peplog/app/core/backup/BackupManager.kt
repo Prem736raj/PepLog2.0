@@ -23,7 +23,6 @@ import java.io.File
 import java.io.ByteArrayOutputStream
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
@@ -190,7 +189,7 @@ class BackupManager @Inject constructor(
                 val directory = File(context.filesDir, PHOTO_DIRECTORY_NAME).apply {
                     require(exists() || mkdirs()) { "Could not create private photo storage" }
                 }
-                val destination = File(directory, "restore-${UUID.randomUUID()}.$extension")
+                val destination = createRestoredPhoto(directory, extension)
                 // Register before copying so a truncated/invalid entry is also
                 // removed by the outer failure cleanup.
                 restoredPhotos += destination
@@ -293,4 +292,10 @@ internal fun parseBackupPhoto(fileName: String): Pair<String, String> {
     // Use an app-owned constant for the destination suffix, never a substring of the ZIP entry.
     val extension = SUPPORTED_PHOTO_EXTENSIONS.firstOrNull { it.equals(suffix, ignoreCase = true) }
     return id to requireNotNull(extension) { "Backup archive contains an unsupported photo type" }
+}
+
+internal fun createRestoredPhoto(directory: File, extension: String): File {
+    // Reserve the output atomically using only a constant from the app's format list.
+    val format = requireNotNull(SUPPORTED_PHOTO_EXTENSIONS.find { it == extension })
+    return File.createTempFile("restore-", ".$format", directory)
 }
