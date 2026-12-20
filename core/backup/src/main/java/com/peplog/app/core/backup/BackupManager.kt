@@ -182,11 +182,8 @@ class BackupManager @Inject constructor(
             entries.filter { it.name.startsWith(BackupConfig.ARCHIVE_PHOTO_DIRECTORY) }.forEach { entry ->
                 require(!entry.isDirectory) { "Backup archive contains an invalid photo entry" }
                 val fileName = entry.name.removePrefix(BackupConfig.ARCHIVE_PHOTO_DIRECTORY)
-                val extension = fileName.substringAfterLast('.', "").lowercase()
-                val photoId = fileName.substringBeforeLast('.', "")
-                require(photoId in expectedPhotoIds && extension in SUPPORTED_PHOTO_EXTENSIONS) {
-                    "Backup archive contains an unexpected photo entry"
-                }
+                val (photoId, extension) = parseBackupPhoto(fileName)
+                require(photoId in expectedPhotoIds) { "Backup archive contains an unexpected photo entry" }
                 require(seenPhotoIds.add(photoId)) { "Backup archive contains a duplicate photo" }
                 require(entry.size < 0L || entry.size <= MAX_PHOTO_BYTES) { "Progress photo is too large" }
 
@@ -231,10 +228,6 @@ class BackupManager @Inject constructor(
             ?.lowercase()
         return extension?.takeIf { it in SUPPORTED_PHOTO_EXTENSIONS } ?: "bin"
     }
-
-    private fun isSafeArchiveComponent(value: String): Boolean =
-        value.isNotBlank() && value != "." && value != ".." &&
-            '/' !in value && '\\' !in value && !value.contains('\u0000')
 
     private fun isZipFile(file: File): Boolean = runCatching {
         FileInputStream(file).use { input -> input.read() == 'P'.code && input.read() == 'K'.code }
@@ -284,6 +277,20 @@ class BackupManager @Inject constructor(
         const val MAX_ARCHIVE_BYTES = 200L * 1024L * 1024L
         const val MAX_ARCHIVE_ENTRIES = 100_000
         const val MAX_BACKUP_JSON_BYTES = 10L * 1024L * 1024L
-        val SUPPORTED_PHOTO_EXTENSIONS = setOf("jpeg", "jpg", "png", "webp", "heic", "heif", "bin")
     }
+}
+
+private val SUPPORTED_PHOTO_EXTENSIONS = setOf("jpeg", "jpg", "png", "webp", "heic", "heif", "bin")
+
+private fun isSafeArchiveComponent(value: String): Boolean =
+    value.isNotBlank() && value != "." && value != ".." &&
+        '/' !in value && '\\' !in value && !value.contains('\u0000')
+
+internal fun parseBackupPhoto(fileName: String): Pair<String, String> {
+    val id = fileName.substringBeforeLast('.', "")
+    require(isSafeArchiveComponent(id)) { "Backup archive contains an invalid photo ID" }
+    val suffix = fileName.substringAfterLast('.', "")
+    // Use an app-owned constant for the destination suffix, never a substring of the ZIP entry.
+    val extension = SUPPORTED_PHOTO_EXTENSIONS.firstOrNull { it.equals(suffix, ignoreCase = true) }
+    return id to requireNotNull(extension) { "Backup archive contains an unsupported photo type" }
 }
