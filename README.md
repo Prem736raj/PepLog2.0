@@ -1,29 +1,16 @@
 # PepLog
 
-<!-- project-tour -->
-![PepLog · Kotlin · Hilt · WorkManager](docs/showcase/header.svg)
-
 PepLog is an offline Android logbook for personal injection records, reminders, vial inventory, injection sites and personal health metrics.
 
 PepLog is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment. Follow your clinician's and product's instructions.
 
-[Watch the walkthrough](https://prem736raj.github.io/#PepLog2.0) · [Background summaries](https://github.com/Prem736raj/PepLog2.0/blob/master/core/analytics/src/main/java/com/peplog/app/core/analytics/worker/AnalyticsRecomputeWorker.kt) · [Portfolio](https://prem736raj.github.io/#PepLog2.0) · [Report a security concern](SECURITY.md)
+[Walkthrough](https://prem736raj.github.io/#PepLog2.0) · [Summary worker](core/analytics/src/main/java/com/peplog/app/core/analytics/worker/AnalyticsRecomputeWorker.kt) · [Security](SECURITY.md)
+
+### Screenshots
 
 <img src="https://prem736raj.github.io/assets/PepLog2.0/01-Welcome.png" alt="Welcome" width="23%"> <img src="https://prem736raj.github.io/assets/PepLog2.0/02-Today.png" alt="Today" width="23%"> <img src="https://prem736raj.github.io/assets/PepLog2.0/03-Protocols.png" alt="Protocols" width="23%"> <img src="https://prem736raj.github.io/assets/PepLog2.0/04-Insights.png" alt="Insights" width="23%">
 
-*Android 16 emulator · demonstration data only*
-
-## Try it
-
-Choose **Continue to Today** to explore the dashboard without entering personal information. Check the empty states in **Protocols** and **Insights**.
-
-## How it works
-
-**Local record → Room storage → background summaries → Insights**
-
-A background worker recomputes summaries on a schedule. It retries failures a limited number of times and reports when it cannot finish.
-
-<!-- /project-tour -->
+*Development build with sample data.*
 
 ## What the app includes
 
